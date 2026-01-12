@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conteúdos Exclusivos - Pagamento PIX</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-pink-600 flex items-center justify-center text-lg font-semibold">
+          <span>M</span>
+        </div>
+        <div>
+          <p class="font-semibold text-sm sm:text-base">Conteúdos Exclusivos - Oficial</p>
+          <p class="text-xs text-slate-400">Escolha o pack, pague no PIX e fale comigo no WhatsApp</p>
+        </div>
+      </div>
+      <button id="goToPlans" class="hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-medium bg-pink-600 hover:bg-pink-500 transition">
+        Ver tabela de valores
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-4xl mx-auto px-4 pt-8 pb-6">
+      <div class="grid md:grid-cols-[1.2fr,0.8fr] gap-8 items-start">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold mb-3">Escolha seu pack</h1>
+          <p class="text-sm text-slate-300 mb-4">Clique nas opções abaixo para montar o que você quer. Se você clicar de novo em uma opção já marcada (tipo "fotos"), ela desmarca.</p>
+
+          <div class="space-y-4" id="packsContainer">
+            <!-- Pack 1 -->
+            <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 shadow-sm">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h2 class="font-semibold text-sm sm:text-base">Pack Básico</h2>
+                  <p class="text-xs text-slate-400">Para quem quer conhecer o conteúdo.</p>
+                </div>
+                <p class="text-pink-400 font-semibold text-sm">R$ 29,90</p>
+              </div>
+              <div class="text-xs text-slate-300 mb-3">Clique para marcar/desmarcar o que você quer nesse pack:</div>
+              <div class="flex flex-wrap gap-2 text-xs" data-pack="basic">
+                <button type="button" class="toggle-item px-3 py-1 rounded-full border border-slate-700 text-slate-200 hover:border-pink-500 hover:text-pink-300 transition flex items-center gap-1" data-type="fotos" data-price="29.9">
+                  <span>📷 Fotos</span>
+                  <span class="opacity-60">(10)</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Pack 2 -->
+            <article class="rounded-2xl border border-pink-600 bg-slate-900/80 p-4 shadow-md ring-1 ring-pink-600/60">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <div class="inline-flex items-center gap-2 mb-1">
+                    <h2 class="font-semibold text-sm sm:text-base">Pack Intermediário</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-pink-600/20 text-pink-300 text-[10px] font-semibold uppercase tracking-wide">Mais pedido</span>
+                  </div>
+                  <p class="text-xs text-slate-300">Equilíbrio perfeito entre fotos e vídeos.</p>
+                </div>
+                <p class="text-pink-400 font-semibold text-sm">R$ 59,90</p>
+              </div>
+              <div class="text-xs text-slate-300 mb-3">Clique para marcar/desmarcar:</div>
+              <div class="flex flex-wrap gap-2 text-xs" data-pack="intermediate">
+                <button type="button" class="toggle-item px-3 py-1 rounded-full border border-slate-700 text-slate-200 hover:border-pink-500 hover:text-pink-300 transition flex items-center gap-1" data-type="fotos" data-price="35">
+                  <span>📷 Fotos</span>
+                  <span class="opacity-60">(20)</span>
+                </button>
+                <button type="button" class="toggle-item px-3 py-1 rounded-full border border-slate-700 text-slate-200 hover:border-pink-500 hover:text-pink-300 transition flex items-center gap-1" data-type="videos" data-price="24.9">
+                  <span>🎥 Vídeos</span>
+                  <span class="opacity-60">(5)</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Pack 3 -->
+            <article class="rounded-2xl border border-amber-500/70 bg-slate-900/80 p-4 shadow-md">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <div class="inline-flex items-center gap-2 mb-1">
+                    <h2 class="font-semibold text-sm sm:text-base">Pack Premium Completo</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-semibold uppercase tracking-wide">Mais intenso</span>
+                  </div>
+                  <p class="text-xs text-slate-300">Pacote completo com mais fotos, vídeos e opção de chamada.</p>
+                </div>
+                <p class="text-pink-400 font-semibold text-sm">R$ 99,90</p>
+              </div>
+              <div class="text-xs text-slate-300 mb-3">Clique para montar seu pack premium:</div>
+              <div class="flex flex-wrap gap-2 text-xs" data-pack="premium">
+                <button type="button" class="toggle-item px-3 py-1 rounded-full border border-slate-700 text-slate-200 hover:border-pink-500 hover:text-pink-300 transition flex items-center gap-1" data-type="fotos" data-price="49.9">
+                  <span>📷 Fotos</span>
+                  <span class="opacity-60">(40)</span>
+                </button>
+                <button type="button" class="toggle-item px-3 py-1 rounded-full border border-slate-700 text-slate-200 hover:border-pink-500 hover:text-pink-300 transition flex items-center gap-1" data-type="videos" data-price="40">
+                  <span>🎥 Vídeos</span>
+                  <span class="opacity-60">(10)</span>
+                </button>
+                <button type="button" class="toggle-item px-3 py-1 rounded-full border border-emerald-600 text-emerald-200 hover:border-emerald-400 hover:text-emerald-100 transition flex items-center gap-1" data-type="chamada" data-price="30">
+                  <span>📞 Chamada de vídeo</span>
+                  <span class="opacity-60">(15 min)</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Resumo e ação -->
+        <aside class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-sm sticky top-20">
+          <h3 class="font-semibold text-sm mb-2">Resumo do pedido</h3>
+          <p class="text-xs text-slate-400 mb-3">Itens selecionados:</p>
+          <ul id="selectedItems" class="text-xs text-slate-200 space-y-1 mb-3 min-h-[2rem]">
+            <li class="text-slate-500 italic">Nenhum item selecionado ainda.</li>
+          </ul>
+
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs text-slate-400">Valor total aproximado</span>
+            <span id="totalPrice" class="text-base font-semibold text-pink-400">R$ 0,00</span>
+          </div>
+
+          <button id="goToPayment" class="w-full inline-flex justify-center items-center gap-2 px-4 py-2 rounded-full bg-pink-600 hover:bg-pink-500 text-xs font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+            Ir para pagamento PIX
+          </button>
+
+          <p class="mt-3 text-[11px] text-slate-500">Depois de escolher o que você quer, clique em "Ir para pagamento PIX" para gerar o QR Code e falar comigo no WhatsApp.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pagamento PIX -->
+    <section id="paymentSection" class="hidden border-t border-slate-800 bg-slate-900/70">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <div class="flex items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-xl font-semibold mb-1">Pagamento via PIX</h2>
+            <p class="text-xs text-slate-300">Confere o valor, paga com o QR Code ou chave PIX e depois clica no ícone do WhatsApp para me mandar o comprovante.</p>
+          </div>
+          <button id="backToPacks" class="px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-200 hover:border-pink-500 hover:text-pink-300 transition">
+            Voltar para escolher pack
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <!-- Resumo pagamento + Whats -->
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+              <h3 class="font-semibold text-sm mb-2">Resumo do que você escolheu</h3>
+              <p id="paymentSummary" class="text-xs text-slate-200 mb-2"></p>
+              <p class="text-xs text-slate-400 mb-2">Valor a pagar:</p>
+              <p id="paymentTotal" class="text-lg font-semibold text-pink-400">R$ 0,00</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs text-slate-300 mb-1">Depois de pagar, clique no ícone para me chamar:</p>
+                <p class="text-xs text-slate-400">Me envia o comprovante + seu @ e o que você escolheu.</p>
+              </div>
+              <a href="https://wa.me/5511986840397" target="_blank" rel="noopener noreferrer" class="shrink-0 w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center text-xl transition" aria-label="Chamar no WhatsApp">
+                ✆
+              </a>
+            </div>
+          </div>
+
+          <!-- QR Code + chave PIX -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 flex flex-col items-center text-center">
+            <h3 class="font-semibold text-sm mb-2">Pagar com QR Code</h3>
+            <p class="text-xs text-slate-400 mb-4">Use o app do seu banco para ler o QR Code. Ele já vai com o valor certinho.</p>
+
+            <div class="w-48 h-48 bg-slate-900 rounded-xl flex items-center justify-center mb-4 overflow-hidden">
+              <img id="qrImage" src="" alt="QR Code PIX" class="max-w-full max-h-full" />
+            </div>
+
+            <div class="text-xs text-slate-300 mb-2">Ou pague usando a chave PIX (celular):</div>
+            <div class="font-mono text-sm text-pink-300 mb-2 select-all" id="pixKeyText">11986840397</div>
+            <button id="copyPixKey" class="px-3 py-1.5 rounded-full border border-slate-700 text-[11px] text-slate-100 hover:border-pink-500 hover:text-pink-300 transition">
+              Copiar chave PIX
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950/90 mt-8">
+    <div class="max-w-4xl mx-auto px-4 py-4 text-[11px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Conteúdo exclusivo para maiores de 18 anos. Proibido prints, gravações ou compartilhamento.</p>
+      <p class="text-slate-600">Atenção: pagamentos somente via PIX para a chave acima.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll para planos
+    document.getElementById('goToPlans')?.addEventListener('click', () => {
+      document.getElementById('packsContainer')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const packsContainer = document.getElementById('packsContainer');
+    const selectedItemsList = document.getElementById('selectedItems');
+    const totalPriceSpan = document.getElementById('totalPrice');
+    const goToPaymentBtn = document.getElementById('goToPayment');
+    const paymentSection = document.getElementById('paymentSection');
+    const backToPacksBtn = document.getElementById('backToPacks');
+    const paymentSummary = document.getElementById('paymentSummary');
+    const paymentTotal = document.getElementById('paymentTotal');
+    const qrImage = document.getElementById('qrImage');
+    const copyPixKeyBtn = document.getElementById('copyPixKey');
+    const pixKeyText = document.getElementById('pixKeyText');
+
+    const PIX_KEY = '11986840397';
+
+    const selected = [];
+
+    function formatCurrency(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function updateSummary() {
+      // Limpa itens antigos
+      selectedItemsList.innerHTML = '';
+
+      if (selected.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'text-slate-500 italic';
+        li.textContent = 'Nenhum item selecionado ainda.';
+        selectedItemsList.appendChild(li);
+        totalPriceSpan.textContent = 'R$ 0,00';
+        goToPaymentBtn.disabled = true;
+        return;
+      }
+
+      let total = 0;
+      selected.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.label} - ${formatCurrency(item.price)}`;
+        selectedItemsList.appendChild(li);
+        total += item.price;
+      });
+
+      totalPriceSpan.textContent = formatCurrency(total);
+      goToPaymentBtn.disabled = false;
+    }
+
+    // Clique em qualquer botão de item (fotos / vídeos / chamada) para marcar/desmarcar
+    packsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-item');
+      if (!btn) return;
+
+      const type = btn.dataset.type;
+      const price = parseFloat(btn.dataset.price || '0');
+      const packEl = btn.closest('[data-pack]');
+      const packName = packEl ? packEl.querySelector('h2')?.textContent?.trim() || 'Pack' : 'Pack';
+      const labelBase = btn.textContent.trim();
+      const label = `${packName} - ${labelBase}`;
+
+      const idx = selected.findIndex(it => it.id === packName + '-' + type);
+      if (idx >= 0) {
+        // Desmarcar
+        selected.splice(idx, 1);
+        btn.classList.remove('bg-pink-600', 'text-white', 'border-pink-500');
+      } else {
+        // Marcar
+        selected.push({ id: packName + '-' + type, label, price });
+        btn.classList.add('bg-pink-600', 'text-white', 'border-pink-500');
+      }
+
+      updateSummary();
+    });
+
+    function buildPixQrUrl(value, description) {
+      const payload = `PIX CHAVE: ${PIX_KEY} | VALOR: ${value.toFixed(2)} | DESC: ${description}`;
+      const encoded = encodeURIComponent(payload);
+      // Using a generic QR code generator service
+      return `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encoded}`;
+    }
+
+    goToPaymentBtn.addEventListener('click', () => {
+      if (selected.length === 0) return;
+
+      let total = 0;
+      const descParts = selected.map(it => {
+        total += it.price;
+        return it.label;
+      });
+
+      const description = descParts.join(' | ').slice(0, 200);
+      paymentSummary.textContent = descParts.join(' + ');
+      paymentTotal.textContent = formatCurrency(total);
+
+      const qrUrl = buildPixQrUrl(total, description || 'Conteúdos exclusivos');
+      qrImage.src = qrUrl;
+
+      paymentSection.classList.remove('hidden');
+      paymentSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    backToPacksBtn.addEventListener('click', () => {
+      paymentSection.classList.add('hidden');
+      document.getElementById('packsContainer')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    copyPixKeyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(PIX_KEY);
+        copyPixKeyBtn.textContent = 'Chave copiada!';
+        setTimeout(() => {
+          copyPixKeyBtn.textContent = 'Copiar chave PIX';
+        }, 1500);
+      } catch (err) {
+        alert('Não foi possível copiar automaticamente. Copie manualmente: ' + PIX_KEY);
+      }
+    });
+  </script>
+</body>
+</html>
